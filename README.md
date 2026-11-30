@@ -6,7 +6,7 @@ payment gateway — pesanan dikirim sebagai pesan WhatsApp yang sudah terisi oto
 
 ## Fitur
 
-- **Katalog produk** dengan filter kategori (Buket, Papan Bunga, Bunga Salib, Duka Cita).
+- **Katalog produk** dengan filter kategori (Buket, Papan Bunga, Duka Cita, Dekorasi, Kalung Bunga).
 - **Keranjang** yang tersimpan di LocalStorage (tetap ada saat halaman ditutup).
 - **Catatan kustom per produk**: teks ucapan, nama pengirim, warna, dan permintaan lain ikut masuk ke pesan WhatsApp.
 - **Checkout via WhatsApp** dengan pesan pesanan otomatis. Produk tanpa harga tetap bisa dipesan
