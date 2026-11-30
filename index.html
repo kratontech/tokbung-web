@@ -24,7 +24,19 @@
     <meta property="og:description" content="{{STORE_DESCRIPTION}}" />
     <meta name="twitter:card" content="summary" />
 
-    <link rel="preload" as="image" href="/images/banner-1400.webp" imagesrcset="/images/banner-600.webp 600w, /images/banner-800.webp 800w, /images/banner-1400.webp 1400w" imagesizes="(max-width: 1120px) 100vw, 1120px" fetchpriority="high" />
+    <!-- Banner hero hanya ada di Home: preload hanya di "/" agar halaman lain tidak memuat gambar yang tidak dipakai. -->
+    <script>
+      if (location.pathname === '/') {
+        var l = document.createElement('link')
+        l.rel = 'preload'
+        l.as = 'image'
+        l.href = '/images/banner-1400.webp'
+        l.setAttribute('imagesrcset', '/images/banner-600.webp 600w, /images/banner-800.webp 800w, /images/banner-1400.webp 1400w')
+        l.setAttribute('imagesizes', '(max-width: 1120px) 100vw, 1120px')
+        l.setAttribute('fetchpriority', 'high')
+        document.head.appendChild(l)
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />

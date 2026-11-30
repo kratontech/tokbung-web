@@ -224,7 +224,7 @@ a.summary__checkout:hover { color: var(--ivory); }
 .navbar__logo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .hero__inner { grid-template-columns: 1fr; gap: 36px; padding-bottom: 56px; }
 .hero__text p { max-width: 60ch; }
-.hero__visual { aspect-ratio: 1600 / 534; max-width: none; justify-self: stretch; margin-right: 18px; }
+.hero__visual { aspect-ratio: 1600 / 534; max-width: none; width: auto; justify-self: stretch; margin-right: 18px; }
 .hero__visual::before, .hero__image { border-radius: 18px; }
 .hero__image { object-fit: contain; background: var(--blush); }
 .about-intro__visual { aspect-ratio: 1; }

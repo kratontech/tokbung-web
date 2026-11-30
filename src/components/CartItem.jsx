@@ -34,9 +34,11 @@ export default function CartItem({ item }) {
           <Plus size={16} aria-hidden="true" />
         </button>
       </div>
-      <p className="cart-item__subtotal" aria-label={`Subtotal ${name}`}>
-        {hasPrice(price) ? formatPrice(price * quantity) : '–'}
-      </p>
+      {hasPrice(price) && (
+        <p className="cart-item__subtotal" aria-label={`Subtotal ${name}`}>
+          {formatPrice(price * quantity)}
+        </p>
+      )}
       <button
         type="button"
         className="cart-item__remove"
