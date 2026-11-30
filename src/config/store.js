@@ -16,7 +16,7 @@ export const aboutConfig = {
   ],
   address:
     'Jl. Raya Serang, Jl. Kp. Pulo No. 12, RT.12/RW.05, Bitung Jaya, Kecamatan Cikupa, Kabupaten Tangerang, Banten 15710.',
-  mapsUrl: 'https://maps.app.goo.gl/XApgZAzX7UMGt7k48?g_st=ac',
+  mapsUrl: 'https://maps.app.goo.gl/Q4NsvPAisEKgLPzk9',
   // URL embed peta (Google Maps > Bagikan > Sematkan peta) belum tersedia; kosong = peta tidak ditampilkan.
   mapsEmbedUrl: '',
   hours: [{ day: 'Senin – Minggu', time: '08.00 – 23.00 WIB' }],
