@@ -16,12 +16,20 @@ function isValidItem(item) {
   )
 }
 
-// Mengambil localStorage dengan aman. Pada beberapa peramban (mode privasi ketat,
-// cookie diblokir, iframe sandbox) sekadar membaca `window.localStorage` melempar
-// error; tanpa penjagaan ini seluruh aplikasi gagal tampil. null = tidak tersedia.
+// Keranjang memakai sessionStorage: tetap ada saat halaman di-refresh atau pindah halaman,
+// tetapi tab baru (atau tab yang sudah ditutup lalu dibuka lagi) mulai dengan keranjang kosong.
+// Diambil dengan aman: pada beberapa peramban (mode privasi ketat, cookie diblokir, iframe
+// sandbox) sekadar membaca `window.sessionStorage` melempar error; tanpa penjagaan ini
+// seluruh aplikasi gagal tampil. null = tidak tersedia.
 export function getStorage() {
   try {
-    return window.localStorage ?? null
+    // Hapus keranjang lama dari versi sebelumnya yang memakai localStorage (dibagi antartab).
+    window.localStorage?.removeItem(CART_STORAGE_KEY)
+  } catch {
+    /* diabaikan */
+  }
+  try {
+    return window.sessionStorage ?? null
   } catch {
     return null
   }

@@ -88,13 +88,15 @@ test('normalizePhone: angka 0 setelah kode negara dibuang ("+62 0812...")', () =
   assert.equal(normalizePhone('+60123456789'), '') // bukan nomor Indonesia
 })
 
-test('getStorage: aman saat localStorage diblokir atau tidak ada', () => {
+test('getStorage: pakai sessionStorage, aman saat diblokir atau tidak ada', () => {
   assert.equal(c.getStorage(), null) // Node: tidak ada window
-  globalThis.window = { get localStorage() { throw new Error('SecurityError') } }
+  globalThis.window = { get sessionStorage() { throw new Error('SecurityError') } }
   assert.equal(c.getStorage(), null)
   const fake = { getItem() {}, setItem() {} }
-  globalThis.window = { localStorage: fake }
+  const removed = []
+  globalThis.window = { sessionStorage: fake, localStorage: { removeItem: (k) => removed.push(k) } }
   assert.equal(c.getStorage(), fake)
+  assert.deepEqual(removed, [c.CART_STORAGE_KEY]) // keranjang localStorage lama dibersihkan
   delete globalThis.window
   assert.deepEqual(c.loadCart(null), [])
   assert.doesNotThrow(() => c.saveCart(null, []))
