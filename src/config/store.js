@@ -17,8 +17,13 @@ export const aboutConfig = {
   address:
     'Jl. Raya Serang, Jl. Kp. Pulo No. 12, RT.12/RW.05, Bitung Jaya, Kecamatan Cikupa, Kabupaten Tangerang, Banten 15710.',
   mapsUrl: 'https://maps.app.goo.gl/Q4NsvPAisEKgLPzk9',
-  // URL embed peta (Google Maps > Bagikan > Sematkan peta) belum tersedia; kosong = peta tidak ditampilkan.
-  mapsEmbedUrl: '',
+  // Koordinat toko untuk kotak peta kecil di halaman Tentang. null = peta tidak ditampilkan.
+  // Cara ambil: Google Maps > klik kanan pada titik toko > klik angka koordinat (salin), mis. "-6.2012, 106.5123"
+  // -> angka pertama = lat, angka kedua = lng.
+  mapsCoords: { lat: null, lng: null },
+  // Opsional: URL embed manual (Bagikan > Sematkan peta). Dipakai hanya bila mapsCoords kosong.
+  mapsEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d412.5128569882408!2d106.5382742!3d-6.2213614!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMTMnMTYuNyJTIDEwNsKwMzInMTguNSJF!5e1!3m2!1sid!2sid!4v1796046864817!5m2!1sid!2sid',
   hours: [{ day: 'Senin – Minggu', time: '08.00 – 23.00 WIB' }],
   // Nomor WhatsApp tambahan (hanya ditampilkan di halaman Tentang).
   extraWhatsappNumbers: ['088213057412'],

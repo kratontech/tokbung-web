@@ -125,13 +125,19 @@ html { scroll-behavior: smooth; }
 .about-intro__text p { max-width: 60ch; font-size: 1.05rem; margin: 0 0 16px; }
 
 .visit { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
-.visit__place { display: flex; flex-direction: column; gap: 24px; }
+.visit__place { display: flex; flex-direction: column; gap: 12px; }
 .info-block h3 { display: flex; align-items: center; gap: 8px; font-size: 1.4rem; margin: 0 0 12px; color: var(--plum); }
 .info-block h3 svg { color: var(--gold); }
 .info-block p { margin: 0 0 12px; }
 .info-block { border-top: 1px solid var(--gold); padding-top: 16px; }
 
-.map { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
+.map { display: block; width: 100%; aspect-ratio: 4 / 3; border: 0; }
+.map-card { margin: 0; max-width: 420px; border-radius: 16px; overflow: hidden; border: 1px solid var(--gold); background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .08); }
+.map-card__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: .9rem; }
+.map-card__bar span { display: inline-flex; align-items: center; gap: 6px; color: var(--plum); font-weight: 500; }
+.map-card__bar svg { color: var(--gold); }
+.map-card__bar a { display: inline-flex; align-items: center; gap: 4px; color: var(--pink-800); text-decoration: none; font-weight: 500; }
+.map-card__bar a:hover { text-decoration: underline; }
 .map--empty { display: flex; align-items: center; justify-content: center; background: var(--blush); color: var(--pink-800); font-size: .9rem; }
 
 .hours { margin: 0; }

@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { storeConfig, aboutConfig } from '../src/config/store.js'
 import { products } from '../src/data/products.js'
-import { validateConfig, findPlaceholders, isHttpUrl, isGoogleMapsEmbedUrl, isEmail } from '../src/utils/validate.js'
+import { validateConfig, findPlaceholders, isHttpUrl, isGoogleMapsEmbedUrl, isEmail, buildMapsEmbedUrl, isValidCoords } from '../src/utils/validate.js'
 
 const real = { store: storeConfig, about: aboutConfig, products }
 
@@ -78,4 +78,13 @@ test('findPlaceholders: konfigurasi lengkap dinyatakan siap (tanpa data wajib te
   const { required, optional } = findPlaceholders(complete)
   assert.deepEqual(required, [])
   assert.ok(optional.length > 0) // email/sosial/peta tersemat boleh kosong
+})
+
+test('buildMapsEmbedUrl: koordinat valid menghasilkan URL embed yang lolos validasi', () => {
+  const url = buildMapsEmbedUrl({ lat: -6.2, lng: 106.5 })
+  assert.ok(isGoogleMapsEmbedUrl(url), url)
+  assert.ok(url.includes('q=-6.2,106.5'))
+  assert.equal(buildMapsEmbedUrl({ lat: null, lng: null }), '')
+  assert.ok(!isValidCoords({ lat: 91, lng: 0 }))
+  assert.ok(!isValidCoords({ lat: '1', lng: 2 }))
 })

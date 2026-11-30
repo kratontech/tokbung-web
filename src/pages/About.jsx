@@ -2,7 +2,7 @@ import { Clock, Mail, MapPin, MessageCircle, ExternalLink, Music2 } from 'lucide
 import ImageSlot from '../components/ImageSlot'
 import { aboutConfig, storeConfig } from '../config/store'
 import { normalizePhone } from '../utils/whatsapp'
-import { isEmail, isGoogleMapsEmbedUrl, isHttpUrl } from '../utils/validate'
+import { buildMapsEmbedUrl, isEmail, isGoogleMapsEmbedUrl, isHttpUrl } from '../utils/validate'
 import { usePageTitle } from '../utils/usePageTitle'
 
 function Unset() {
@@ -25,10 +25,10 @@ const socials = [
 
 export default function About() {
   usePageTitle('Tentang')
-  const { story, address, mapsUrl, mapsEmbedUrl, hours, email, social, extraWhatsappNumbers } = aboutConfig
+  const { story, address, mapsUrl, mapsCoords, mapsEmbedUrl, hours, email, social, extraWhatsappNumbers } = aboutConfig
   const waNumber = normalizePhone(storeConfig.whatsappNumber)
   const mapsOk = isHttpUrl(mapsUrl)
-  const embedOk = isGoogleMapsEmbedUrl(mapsEmbedUrl)
+  const embedSrc = buildMapsEmbedUrl(mapsCoords) || (isGoogleMapsEmbedUrl(mapsEmbedUrl) ? mapsEmbedUrl : '')
   const emailOk = isEmail(email)
 
   return (
@@ -54,24 +54,31 @@ export default function About() {
             <div className="info-block">
               <h3><MapPin size={20} aria-hidden="true" /> Alamat</h3>
               <p>{address || <Unset />}</p>
-              {mapsOk ? (
+              {!embedSrc && mapsOk && (
                 <ContactLink href={mapsUrl}>
                   Buka di Google Maps <ExternalLink size={14} aria-hidden="true" />
                 </ContactLink>
-              ) : (
-                <p className="unset-note">Link Google Maps belum diatur.</p>
               )}
             </div>
-            {embedOk ? (
-              <iframe
-                className="map"
-                title="Lokasi toko di Google Maps"
-                src={mapsEmbedUrl}
-                loading="lazy"
-                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+            {embedSrc ? (
+              <figure className="map-card">
+                <iframe
+                  className="map"
+                  title="Lokasi toko di Google Maps"
+                  src={embedSrc}
+                  loading="lazy"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                {mapsOk && (
+                  <figcaption className="map-card__bar">
+                    <span><MapPin size={16} aria-hidden="true" /> {storeConfig.name}</span>
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                      Buka peta <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                  </figcaption>
+                )}
+              </figure>
             ) : null}
           </div>
 

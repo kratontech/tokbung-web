@@ -24,6 +24,21 @@ export function isGoogleMapsEmbedUrl(value) {
   }
 }
 
+// Koordinat desimal (Google Maps > klik kanan pada titik > angka pertama = lat, kedua = lng).
+export function isValidCoords(c) {
+  return (
+    !!c &&
+    typeof c.lat === 'number' && Number.isFinite(c.lat) && c.lat >= -90 && c.lat <= 90 &&
+    typeof c.lng === 'number' && Number.isFinite(c.lng) && c.lng >= -180 && c.lng <= 180
+  )
+}
+
+// Membangun URL embed Google Maps dari koordinat (tanpa API key). Mengembalikan '' bila koordinat belum valid.
+export function buildMapsEmbedUrl(coords, zoom = 17) {
+  if (!isValidCoords(coords)) return ''
+  return `https://www.google.com/maps?q=${coords.lat},${coords.lng}&z=${zoom}&hl=id&output=embed`
+}
+
 export function isEmail(value) {
   return typeof value === 'string' && /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(value)
 }
@@ -49,6 +64,9 @@ export function validateConfig({ store, about, products }) {
   if (about.mapsUrl !== '' && !isHttpUrl(about.mapsUrl)) err('aboutConfig.mapsUrl harus URL http/https')
   if (about.mapsEmbedUrl !== '' && !isGoogleMapsEmbedUrl(about.mapsEmbedUrl)) {
     err('aboutConfig.mapsEmbedUrl harus URL HTTPS Google Maps (Bagikan > Sematkan peta, ambil isi src="...")')
+  }
+  if (about.mapsCoords && (about.mapsCoords.lat !== null || about.mapsCoords.lng !== null) && !isValidCoords(about.mapsCoords)) {
+    err('aboutConfig.mapsCoords harus angka desimal: lat -90..90 dan lng -180..180 (mis. lat: -6.2, lng: 106.5)')
   }
   if (about.email !== '' && !isEmail(about.email)) err(`aboutConfig.email tidak valid: "${about.email}"`)
   for (const [key, url] of Object.entries(about.social)) {
@@ -104,7 +122,7 @@ export function findPlaceholders({ store, about, products }) {
   if (noPhoto.length) required.push(`${noPhoto.length} produk belum punya foto (products.js)`)
 
   if (products.some((p) => p.price === null)) optional.push('Harga produk (products.js) — saat ini "Hubungi untuk harga"')
-  if (!isGoogleMapsEmbedUrl(about.mapsEmbedUrl)) optional.push('Peta tersemat (aboutConfig.mapsEmbedUrl)')
+  if (!isValidCoords(about.mapsCoords) && !isGoogleMapsEmbedUrl(about.mapsEmbedUrl)) optional.push('Peta tersemat (aboutConfig.mapsCoords: lat & lng)')
   if (!isEmail(about.email)) optional.push('Email (aboutConfig.email)')
   for (const [key, url] of Object.entries(about.social)) {
     if (!isHttpUrl(url)) optional.push(`Media sosial ${key} (aboutConfig.social.${key})`)
