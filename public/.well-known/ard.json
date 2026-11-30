@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:keyshaflorist:store:info",
+      "displayName": "Keysha Florist - informasi toko dan katalog",
+      "type": "text/markdown",
+      "url": "/llms.txt",
+      "representativeQueries": [
+        "Toko bunga di Cikupa Tangerang",
+        "Pesan buket bunga atau papan bunga lewat WhatsApp"
+      ]
+    }
+  ]
+}

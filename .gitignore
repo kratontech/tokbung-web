@@ -1,0 +1,58 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+
+# Environment & secrets (jangan pernah di-commit)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Cache & laporan alat bantu
+.cache
+.eslintcache
+coverage
+*.tsbuildinfo
+lighthouse-*.json
+lighthouse-*.html
+localhost_*.json
+localhost_*.html
+
+# Konfigurasi deploy lokal
+.vercel
+.netlify
+
+# Arsip & berkas sementara
+*.zip
+*.rar
+*.7z
+*.local
+*.bak
+*.tmp
+
+# Catatan handoff AI internal (tidak perlu di repository publik)
+progress.md
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

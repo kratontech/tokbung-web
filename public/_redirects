@@ -1,0 +1,3 @@
+# Netlify & Cloudflare Pages: arahkan semua URL ke index.html agar /tentang dan /keranjang
+# bisa dibuka langsung. File statis (assets, gambar, favicon) tetap dilayani apa adanya.
+/*    /index.html   200

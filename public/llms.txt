@@ -1,0 +1,9 @@
+# Keysha Florist
+
+> Toko bunga di Bitung Jaya, Cikupa, Kabupaten Tangerang, Banten. Menyediakan buket bunga, papan bunga dan papan ucapan, bunga salib, karangan bunga duka cita, bunga segar, bunga artificial, serta rangkaian bunga custom. Pesanan melalui WhatsApp. Harga menyesuaikan jenis bunga, ukuran, dan desain.
+
+## Halaman
+
+- [Beranda dan katalog](/): daftar produk dan cara memesan
+- [Tentang dan kontak](/tentang): profil toko, alamat, jam operasional (setiap hari 08.00–23.00 WIB), WhatsApp, Instagram, TikTok
+- [Keranjang](/keranjang): ringkasan pesanan dan checkout via WhatsApp

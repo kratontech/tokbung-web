@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Ikon: favicon.ico untuk peramban lama, SVG untuk peramban modern, PNG untuk layar utama iOS.
+         Semuanya dibuat dari logo Keysha Florist. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f3f8fd" />
+
+    <!-- Placeholder {{...}} diisi saat build/dev dari src/config/store.js (lihat vite.config.js),
+         sehingga SEO dan pratinjau tautan WhatsApp selalu sama dengan data toko. -->
+    <title>{{STORE_NAME}}</title>
+    <meta name="description" content="{{STORE_DESCRIPTION}}" />
+    {{ROBOTS_META}}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="{{STORE_NAME}}" />
+    <meta property="og:title" content="{{STORE_NAME}}" />
+    <meta property="og:description" content="{{STORE_DESCRIPTION}}" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preload" as="image" href="/images/banner-1400.webp" imagesrcset="/images/banner-600.webp 600w, /images/banner-800.webp 800w, /images/banner-1400.webp 1400w" imagesizes="(max-width: 1120px) 100vw, 1120px" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet" /></noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Situs ini membutuhkan JavaScript. Aktifkan JavaScript di peramban Anda untuk melihat katalog dan keranjang.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
