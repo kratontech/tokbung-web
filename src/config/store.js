@@ -16,7 +16,7 @@ export const aboutConfig = {
   ],
   address:
     'Jl. Raya Serang, Jl. Kp. Pulo No. 12, RT.12/RW.05, Bitung Jaya, Kecamatan Cikupa, Kabupaten Tangerang, Banten 15710.',
-  mapsUrl: 'https://maps.app.goo.gl/Q4NsvPAisEKgLPzk9',
+  mapsUrl: 'https://maps.app.goo.gl/KQfG1BCRMoWmSA9N6',
   // Koordinat toko untuk kotak peta kecil di halaman Tentang. null = peta tidak ditampilkan.
   // Cara ambil: Google Maps > klik kanan pada titik toko > klik angka koordinat (salin), mis. "-6.2012, 106.5123"
   // -> angka pertama = lat, angka kedua = lng.
